@@ -7,6 +7,7 @@ Flagship website, Sanity headless CMS Studio, and brand design system for **Bosp
 | Folder | Purpose |
 | --- | --- |
 | [`upload/`](upload/) | **Live website bundle (deploy root)** — self-contained static site (`index.html`, `assets/`, `media/`). Ready for Cloudflare Pages / Workers auto-deploy. |
+| [`WEBSITE-DESIGN-RULES.md`](WEBSITE-DESIGN-RULES.md) | **Website design & rules playbook** — colors (Dark & Light Mode), typography, logos, section specs, motion, Sanity mapping, and pre-push QA checklist. |
 | [`cms/`](cms/) | **Sanity v3 Studio** — visual content dashboard for project `ckcfsck3` (`upcomingEvent`, `filmstripItem`, `testimonial`, `partner`, `siteSettings`). |
 | [`demo/`](demo/) | Working preview copy of the landing page referencing `../assets/`. |
 | [`assets/`](assets/) | Shared brand logo marks (dark, white, gold, and navy SVGs + favicon). |
