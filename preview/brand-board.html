@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bosphorus Collective — Live Brand Board (v1.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+    .topbar-brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .topbar-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .topbar-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-anchors {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-anchors a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    .nav-anchors a:hover {
+      color: var(--ink-primary);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      padding: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .lang-btn.is-active {
+      background: var(--brand-primary);
+      color: var(--ink-on-dark);
+    }
+
+    /* Sections */
+    .hero-band {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: end;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-h1);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-display);
+      font-weight: 600;
+      margin: 12px 0 20px;
+      color: var(--ink-primary);
+    }
+    .lead {
+      font-size: var(--text-lead);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 0;
+    }
+    .hero-meta-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-row:first-child { padding-top: 0; }
+    .meta-label { color: var(--ink-muted); font-weight: 500; }
+    .meta-value { color: var(--ink-primary); font-weight: 600; text-align: right; }
+
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section--subtle { background: var(--bg-subtle); }
+    .section--dark {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      border-bottom: none;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      line-height: 1.18;
+      letter-spacing: var(--tracking-heading);
+      font-weight: 600;
+      margin: 8px 0 0;
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-h3);
+      line-height: 1.28;
+      font-weight: 600;
+      margin: 0;
+    }
+    .section-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 44ch;
+      margin: 0;
+    }
+    .section--dark .section-note { color: var(--ink-on-dark-muted); }
+    .section--dark .bc-eyebrow { color: var(--accent-brass-on-dark); }
+
+    /* Logos Grid */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .logo-panel {
+      border-radius: var(--radius-lg);
+      padding: 40px 32px 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 196px;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+    }
+    .logo-panel--light { background: var(--bg-surface); }
+    .logo-panel--dark { background: var(--bg-dark); border-color: var(--border-on-dark); }
+    .logo-panel--stone { background: var(--bg-subtle); }
+    .logo-panel img { max-width: 100%; height: auto; display: block; }
+    .logo-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .logo-panel--dark .logo-tag { color: var(--ink-on-dark-muted); }
+
+    .subbrand-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .subbrand-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .subbrand-mark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--ink-primary);
+      padding-right: 16px;
+      border-right: 1px solid var(--border-strong);
+      letter-spacing: 0.02em;
+    }
+    .subbrand-name {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+    .subbrand-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Color Swatches */
+    .ratio-bar {
+      display: flex;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .ratio-legend {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .swatch-group-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 28px 0 14px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .swatch {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .swatch-color {
+      height: 92px;
+      width: 100%;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+    .swatch-copy-hint {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(248, 247, 244, 0.9);
+      color: var(--ink-primary);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+    .swatch:hover .swatch-copy-hint { opacity: 1; }
+    .swatch-info { padding: 14px 16px 16px; }
+    .swatch-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: block;
+    }
+    .swatch-hex {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+    }
+    .swatch-token {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 4px;
+      display: block;
+    }
+    .swatch-wcag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--status-success-bg);
+      color: var(--status-success);
+    }
+
+    /* Typography Specimen */
+    .type-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .type-list {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 8px 28px;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-spec {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .type-spec strong { display: block; color: var(--ink-primary); font-weight: 600; }
+    .glyph-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .glyph-big {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      margin: 12px 0;
+      line-height: 1.3;
+    }
+    .glyph-sans {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 12px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+    .glyph-nums {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brand-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Components */
+    .comp-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .stat-item {
+      padding: 28px 32px;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .division-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+    .division-link:hover { text-decoration: underline; }
+
+    .two-col-comp {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-brass);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      margin: 0 0 24px;
+    }
+    .quote-author strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink-primary);
+    }
+    .quote-author span {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Form Preview */
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .field input, .field select {
+      height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 1px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 16px 0 20px;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .badge--open { background: var(--status-success-bg); color: var(--status-success); }
+    .badge--warn { background: var(--status-warning-bg); color: var(--status-warning); }
+    .badge--closed { background: var(--status-error-bg); color: var(--status-error); }
+
+    /* Dark Band Footer Preview */
+    .dark-preview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border-on-dark);
+    }
+    .dark-card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .dark-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 46px;
+      padding: 0 24px;
+      background: var(--ink-on-dark);
+      color: var(--bg-dark);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+    .footer-mock {
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-on-dark-muted);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--ink-on-dark-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink-on-dark); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-brass-on-dark);
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 180ms ease;
+      z-index: 100;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .logo-grid, .subbrand-row, .type-layout, .divisions-grid, .two-col-comp, .stat-strip, .dark-preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-anchors { display: none; }
+      h1 { font-size: var(--text-h1-mobile); }
+      h2 { font-size: var(--text-h2-mobile); }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="bc-container topbar-inner">
+      <a class="topbar-brand" href="#">
+        <img src="../assets/bosphorus-logo-horizontal-navy.png" alt="Bosphorus Collective">
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <div class="topbar-sub">Brand &amp; Design System · v1.0</div>
+      </a>
+      <div class="topbar-controls">
+        <nav class="nav-anchors" aria-label="Sections">
+          <a href="#logos">Logos</a>
+          <a href="#colors">Colors</a>
+          <a href="#typography">Typography</a>
+          <a href="#components">Components</a>
+          <a href="#dark-band">Dark Band</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Preview Language">
+          <button class="lang-btn is-active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="tr" type="button">TR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-band">
+    <div class="bc-container hero-grid">
+      <div>
+        <span class="bc-eyebrow" data-i18n="heroEyebrow">Institutional Editorial · Direction 1</span>
+        <h1 data-i18n="heroTitle">Modern diplomatic authority, built for institutional trust.</h1>
+        <p class="lead" data-i18n="heroLead">One cohesive visual system connecting Bosphorus Collective's flagship conferences, school partnerships, and executive events across English and Turkish.</p>
+      </div>
+      <div class="hero-meta-card">
+        <div class="meta-row"><span class="meta-label">Display Font</span><span class="meta-value">Source Serif 4 (latin-ext)</span></div>
+        <div class="meta-row"><span class="meta-label">Body &amp; UI Font</span><span class="meta-value">Inter (tabular-nums)</span></div>
+        <div class="meta-row"><span class="meta-label">Primary Palette</span><span class="meta-value">Alabaster · Navy · Brass</span></div>
+        <div class="meta-row"><span class="meta-label">Accessibility</span><span class="meta-value">WCAG 2.1 AA / AAA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Logos -->
+  <section class="section" id="logos">
+    <div class="bc-container">
+      <div class="section-head">
+        <div>
+          <span class="bc-eyebrow">01 · Brand Marks</span>
+          <h2>Official Logo Lockups &amp; Sub-Brands</h2>
+        </div>
+        <p class="section-note">Extracted directly from bosphoruscollective.com (<code>assets/</code>). Includes the high-res stacked gold master, white header lockup, plus clean derived navy and icon variants.</p>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-panel logo-panel--light">
+          <img src="../assets/bosphorus-logo-stacked-gold.png" alt="Official Bosphorus Collective Stacked Gold Logo" style="max-height:118px; width:auto;">
+          <span class="logo-tag">Official Stacked Gold · 2250×1399 (Light &amp; Dark)</span>
+        </div>
+        <div class="logo-panel logo-panel--dark">
+          <img src="../assets/bosphorus-logo-horizontal-white.png" alt="Official Bosphorus Collective Horizontal White Logo" style="max-height:84px; width:auto;">
+          <span class="logo-tag">Official Horizontal White · 500×125 (Dark Grounds Only)</span>
+        </div>
+        <div class="logo-panel logo-panel--light">
+          <img src="../assets/bosphorus-logo-horizontal-navy.png" alt="Bosphorus Collective Horizontal Navy Logo" style="max-height:84px; width:auto;">
+          <span class="logo-tag">Horizontal Navy · Derived From Official Header (Light Navbars)</span>
+        </div>
+        <div class="logo-panel logo-panel--stone">
+          <img src="../assets/bosphorus-bridge-mark-gold.png" alt="Bosphorus Collective Official Bridge Mark" style="height:126px; width:126px; object-fit:contain;">
+          <span class="logo-tag">Official Bridge Mark · 512×512 (Favicons &amp; Avatars)</span>
+        </div>
+      </div>
+
+      <div class="subbrand-row">
+        <div class="subbrand-tile">
+          <div class="subbrand-mark">BC</div>
+          <div>
+            <div class="subbrand-name">BC Academics</div>
+            <div class="subbrand-desc">MUN · EYP · Erasmus+ · Training</div>
+          </div>
+        </div>
+        <div class="subbrand-tile">
+          <div class="subbrand-mark">BC</div>
+          <div>
+            <div class="subbrand-name">BC Events</div>
+            <div class="subbrand-desc">Summits · Panels · Study Tours</div>
+          </div>
+        </div>
+        <div class="subbrand-tile">
+          <div class="subbrand-mark">BC</div>
+          <div>
+            <div class="subbrand-name">BC Expo</div>
+            <div class="subbrand-desc">Brand &amp; University Exhibitions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Color System -->
+  <section class="section section--subtle" id="colors">
+    <div class="bc-container">
+      <div class="section-head">
+        <div>
+          <span class="bc-eyebrow">02 · Color System</span>
+          <h2>90 / 7 / 3 Proportion Palette</h2>
+        </div>
+        <p class="section-note">Click any swatch to copy its HEX code immediately. Zero pure #000000 and zero violet/lavender.</p>
+      </div>
+
+      <div class="ratio-bar" aria-label="Color proportion rule">
+        <div style="width:90%; background:#F8F7F4;"></div>
+        <div style="width:7%; background:#0F1D2E;"></div>
+        <div style="width:3%; background:#8A6526;"></div>
+      </div>
+      <div class="ratio-legend">
+        <span><strong>90%</strong> Neutral Surfaces (Alabaster, White, Stone)</span>
+        <span><strong>7%</strong> Deep Bosphorus Navy (Ink, CTAs, Footer)</span>
+        <span><strong>&lt;3%</strong> Burnished Brass (Hairlines &amp; Eyebrows only)</span>
+      </div>
+
+      <div class="swatch-group-label">Grounds &amp; Surfaces</div>
+      <div class="swatch-grid">
+        <button class="swatch" type="button" data-copy="#F8F7F4">
+          <div class="swatch-color" style="background:#F8F7F4;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Warm Alabaster</span>
+            <span class="swatch-hex">#F8F7F4 · RGB 248, 247, 244</span>
+            <span class="swatch-token">--bg-canvas</span>
+            <span class="swatch-wcag">Main Light Ground</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#FFFFFF">
+          <div class="swatch-color" style="background:#FFFFFF;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Pure White</span>
+            <span class="swatch-hex">#FFFFFF · RGB 255, 255, 255</span>
+            <span class="swatch-token">--bg-surface</span>
+            <span class="swatch-wcag">Card Surface</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#EFECE6">
+          <div class="swatch-color" style="background:#EFECE6;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Soft Stone</span>
+            <span class="swatch-hex">#EFECE6 · RGB 239, 236, 230</span>
+            <span class="swatch-token">--bg-subtle</span>
+            <span class="swatch-wcag">Alternating Band</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#0F1D2E">
+          <div class="swatch-color" style="background:#0F1D2E;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Deep Bosphorus Navy</span>
+            <span class="swatch-hex">#0F1D2E · RGB 15, 29, 46</span>
+            <span class="swatch-token">--bg-dark</span>
+            <span class="swatch-wcag">Dark Band / Ink AAA</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="swatch-group-label">Ink, Brand Action &amp; Prestige Accent</div>
+      <div class="swatch-grid">
+        <button class="swatch" type="button" data-copy="#475467">
+          <div class="swatch-color" style="background:#475467;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Slate Secondary</span>
+            <span class="swatch-hex">#475467 · RGB 71, 84, 103</span>
+            <span class="swatch-token">--ink-secondary</span>
+            <span class="swatch-wcag">7.1:1 AAA</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#0F2A44">
+          <div class="swatch-color" style="background:#0F2A44;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Bosphorus Navy (CTA)</span>
+            <span class="swatch-hex">#0F2A44 · RGB 15, 42, 68</span>
+            <span class="swatch-token">--brand-primary</span>
+            <span class="swatch-wcag">14.3:1 AAA w/ White</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#8A6526">
+          <div class="swatch-color" style="background:#8A6526;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Burnished Brass</span>
+            <span class="swatch-hex">#8A6526 · RGB 138, 101, 38</span>
+            <span class="swatch-token">--accent-brass</span>
+            <span class="swatch-wcag">5.05:1 AA Light</span>
+          </div>
+        </button>
+        <button class="swatch" type="button" data-copy="#C9A45C">
+          <div class="swatch-color" style="background:#C9A45C;"><span class="swatch-copy-hint">Copy HEX</span></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Antique Brass (Dark)</span>
+            <span class="swatch-hex">#C9A45C · RGB 201, 164, 92</span>
+            <span class="swatch-token">--accent-brass-on-dark</span>
+            <span class="swatch-wcag">7.04:1 AAA on Navy</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Typography -->
+  <section class="section" id="typography">
+    <div class="bc-container">
+      <div class="section-head">
+        <div>
+          <span class="bc-eyebrow">03 · Typography</span>
+          <h2>Source Serif 4 + Inter</h2>
+        </div>
+        <p class="section-note">Replaces 7+ mismatched Wix fonts with two timeless families featuring native Turkish diacritic support and tabular numbers.</p>
+      </div>
+
+      <div class="type-layout">
+        <div class="type-list">
+          <div class="type-row">
+            <div class="type-spec"><strong>H1 · Display</strong>Source Serif 4 · 56px<br>SemiBold · -0.02em</div>
+            <div style="font-family:var(--font-display); font-size:44px; font-weight:600; line-height:1.1; letter-spacing:-0.02em;" data-i18n="typeH1">Institutional Conferences</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec"><strong>H2 · Section</strong>Source Serif 4 · 36px<br>SemiBold · -0.015em</div>
+            <div style="font-family:var(--font-display); font-size:32px; font-weight:600; line-height:1.18;" data-i18n="typeH2">Trusted by Leading Schools</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec"><strong>H3 · Card Title</strong>Source Serif 4 · 22px<br>SemiBold · -0.01em</div>
+            <div style="font-family:var(--font-display); font-size:22px; font-weight:600;" data-i18n="typeH3">BCMUN 2026 — Belek, Antalya</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec"><strong>Body Copy</strong>Inter · 16px<br>Regular · 1.6 line-height</div>
+            <div style="font-size:16px; color:var(--ink-secondary); max-width:52ch;" data-i18n="typeBody">Designed for maximum reading clarity across school proposals, parent handbooks, and bilingual conference websites.</div>
+          </div>
+          <div class="type-row">
+            <div class="type-spec"><strong>Label / Eyebrow</strong>Inter · 13px (floor)<br>Medium · +0.04em</div>
+            <div><span class="bc-eyebrow" data-i18n="typeLabel">Registration Open · Academic Season 2026</span></div>
+          </div>
+        </div>
+
+        <aside class="glyph-card">
+          <span class="bc-eyebrow">Turkish Glyph Proof (latin-ext)</span>
+          <div class="glyph-big">İstanbul’da Çağdaş Eğitim ve Gençlik Zirveleri</div>
+          <div class="glyph-sans">ğ Ğ ş Ş ı İ ö Ö ü Ü ç Ç — Clean native rendering with zero fallback to Arial.</div>
+          <div style="font-size:13px; color:var(--ink-muted); margin-bottom:6px;">Tabular Metrics (Aligned Columns)</div>
+          <div class="glyph-nums">2019 · 20,000+ · 81</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Components -->
+  <section class="section section--subtle" id="components">
+    <div class="bc-container">
+      <div class="section-head">
+        <div>
+          <span class="bc-eyebrow">04 · Core UI Components</span>
+          <h2 data-i18n="compTitle">Reusable Website Building Blocks</h2>
+        </div>
+        <p class="section-note">Live HTML components — zero baked-in PNG cards, crisp 1px hairlines, and structured CRM-ready inquiry fields.</p>
+      </div>
+
+      <div class="comp-row">
+        <a href="#inquiry-preview" class="bc-btn-primary" data-i18n="btnPrimary">Partner With Us</a>
+        <a href="#logos" class="bc-btn-secondary" data-i18n="btnSecondary">Explore Upcoming Events</a>
+        <span class="badge badge--open">● Registration Open</span>
+        <span class="badge badge--warn">● Limited Seats</span>
+        <span class="badge badge--closed">● Completed</span>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-item">
+          <div class="stat-num">2019</div>
+          <div class="stat-label" data-i18n="stat1">Founded in Istanbul</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20,000+</div>
+          <div class="stat-label" data-i18n="stat2">Participants Hosted Globally</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">81</div>
+          <div class="stat-label" data-i18n="stat3">Turkish Provinces Reached</div>
+        </div>
+      </div>
+
+      <div class="divisions-grid">
+        <article class="bc-card">
+          <span class="bc-eyebrow">BC Academics</span>
+          <h3 style="margin:10px 0 10px;" data-i18n="div1Title">Diplomatic &amp; Academic Programs</h3>
+          <p style="margin:0; color:var(--ink-secondary); font-size:15px;" data-i18n="div1Body">Structured MUN, EYP, Erasmus+ initiatives, and school training days built for analytical rigor.</p>
+          <a class="division-link" href="#inquiry-preview" data-i18n="divLink">Explore division →</a>
+        </article>
+        <article class="bc-card">
+          <span class="bc-eyebrow">BC Events</span>
+          <h3 style="margin:10px 0 10px;" data-i18n="div2Title">Flagship Summits &amp; Study Tours</h3>
+          <p style="margin:0; color:var(--ink-secondary); font-size:15px;" data-i18n="div2Body">End-to-end execution for residential conferences, executive panels, and international delegations.</p>
+          <a class="division-link" href="#inquiry-preview" data-i18n="divLink">Explore division →</a>
+        </article>
+        <article class="bc-card">
+          <span class="bc-eyebrow">BC Expo</span>
+          <h3 style="margin:10px 0 10px;" data-i18n="div3Title">Exhibition &amp; Brand Platforms</h3>
+          <p style="margin:0; color:var(--ink-secondary); font-size:15px;" data-i18n="div3Body">Curated fair and sponsorship environments connecting universities and brands directly to youth leaders.</p>
+          <a class="division-link" href="#inquiry-preview" data-i18n="divLink">Explore division →</a>
+        </article>
+      </div>
+
+      <div class="two-col-comp" id="inquiry-preview">
+        <blockquote class="testimonial-card" style="margin:0;">
+          <p class="quote-text" data-i18n="quoteText">“From academic depth to student mentorship and event execution, Bosphorus Collective delivered an exceptionally disciplined conference experience for our entire delegation.”</p>
+          <footer class="quote-author">
+            <strong>Ömer Yavuz</strong>
+            <span data-i18n="quoteRole">Foreign Languages Coordinator · İhlas Koleji</span>
+          </footer>
+        </blockquote>
+
+        <div class="form-card">
+          <span class="bc-eyebrow">CRM-Ready Routed Intake</span>
+          <h3 style="margin-top:8px;" data-i18n="formTitle">Start a Partnership or Inquiry</h3>
+          <form onsubmit="event.preventDefault(); showToast('Preview only — connects directly to CRM webhook on live site.');">
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="inqType" data-i18n="lblType">Inquiry Type (Routes to Right Pipeline)</label>
+                <select id="inqType">
+                  <option>School / University Delegation</option>
+                  <option>Corporate Sponsorship / Brand Partnership</option>
+                  <option>Host a Custom Institutional Event</option>
+                  <option>Individual Delegate / Parent Question</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fName" data-i18n="lblName">Full Name *</label>
+                <input id="fName" type="text" placeholder="e.g. Ayşe Yılmaz" required>
+              </div>
+              <div class="field">
+                <label for="fOrg" data-i18n="lblOrg">School / Company *</label>
+                <input id="fOrg" type="text" placeholder="e.g. SANKO Schools" required>
+              </div>
+              <div class="field">
+                <label for="fEmail" data-i18n="lblEmail">Work Email *</label>
+                <input id="fEmail" type="email" placeholder="name@institution.edu.tr" required>
+              </div>
+              <div class="field">
+                <label for="fPhone" data-i18n="lblPhone">Phone / WhatsApp *</label>
+                <input id="fPhone" type="tel" placeholder="+90 5XX XXX XX XX" required>
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" required style="margin-top:3px;">
+              <span data-i18n="lblKvkk">I have read the KVKK Disclosure Notice and consent to Bosphorus Collective responding to this inquiry.</span>
+            </label>
+            <button type="submit" class="bc-btn-primary" style="width:100%;" data-i18n="formSubmit">Send Inquiry to Team</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Dark Band Preview -->
+  <section class="section section--dark" id="dark-band">
+    <div class="bc-container">
+      <div class="dark-preview-grid">
+        <div>
+          <span class="bc-eyebrow">05 · Deep Bosphorus Navy Band</span>
+          <h2 style="color:var(--ink-on-dark); margin-top:10px;" data-i18n="darkTitle">Reserved for high-authority covers, closing CTAs, and the institutional footer.</h2>
+          <p style="color:var(--ink-on-dark-muted); max-width:54ch; margin:16px 0 0;" data-i18n="darkBody">On dark navy grounds (#0F1D2E), accent brass shifts to Antique Brass (#C9A45C) for 7.04:1 AAA contrast while primary copy renders in Warm Alabaster (#F8F7F4).</p>
+          <a href="#logos" class="dark-btn" data-i18n="darkBtn">Request Partnership Deck</a>
+        </div>
+        <div class="dark-card">
+          <img src="../assets/bosphorus-logo-horizontal-white.png" alt="Bosphorus Collective Official White Logo" width="260" style="height:auto; display:block;">
+          <div style="height:1px; background:var(--border-on-dark); margin:20px 0;"></div>
+          <div style="font-size:14px; color:var(--ink-on-dark-muted); line-height:1.6;">
+            Istanbul, Türkiye · info@bosphoruscollective.com<br>
+            Official Instagram &amp; LinkedIn links only — zero Wix referral badges.
+          </div>
+        </div>
+      </div>
+      <div class="footer-mock">
+        <span>© 2026 Bosphorus Collective. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">KVKK</a>
+          <a href="#">Safeguarding</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const copy = {
+      en: {
+        heroEyebrow: "Institutional Editorial · Direction 1",
+        heroTitle: "Modern diplomatic authority, built for institutional trust.",
+        heroLead: "One cohesive visual system connecting Bosphorus Collective's flagship conferences, school partnerships, and executive events across English and Turkish.",
+        typeH1: "Institutional Conferences",
+        typeH2: "Trusted by Leading Schools",
+        typeH3: "BCMUN 2026 — Belek, Antalya",
+        typeBody: "Designed for maximum reading clarity across school proposals, parent handbooks, and bilingual conference websites.",
+        typeLabel: "Registration Open · Academic Season 2026",
+        compTitle: "Reusable Website Building Blocks",
+        btnPrimary: "Partner With Us",
+        btnSecondary: "Explore Upcoming Events",
+        stat1: "Founded in Istanbul",
+        stat2: "Participants Hosted Globally",
+        stat3: "Turkish Provinces Reached",
+        div1Title: "Diplomatic & Academic Programs",
+        div1Body: "Structured MUN, EYP, Erasmus+ initiatives, and school training days built for analytical rigor.",
+        div2Title: "Flagship Summits & Study Tours",
+        div2Body: "End-to-end execution for residential conferences, executive panels, and international delegations.",
+        div3Title: "Exhibition & Brand Platforms",
+        div3Body: "Curated fair and sponsorship environments connecting universities and brands directly to youth leaders.",
+        divLink: "Explore division →",
+        quoteText: "“From academic depth to student mentorship and event execution, Bosphorus Collective delivered an exceptionally disciplined conference experience for our entire delegation.”",
+        quoteRole: "Foreign Languages Coordinator · İhlas Koleji",
+        formTitle: "Start a Partnership or Inquiry",
+        lblType: "Inquiry Type (Routes to Right Pipeline)",
+        lblName: "Full Name *",
+        lblOrg: "School / Company *",
+        lblEmail: "Work Email *",
+        lblPhone: "Phone / WhatsApp *",
+        lblKvkk: "I have read the KVKK Disclosure Notice and consent to Bosphorus Collective responding to this inquiry.",
+        formSubmit: "Send Inquiry to Team",
+        darkTitle: "Reserved for high-authority covers, closing CTAs, and the institutional footer.",
+        darkBody: "On dark navy grounds (#0F1D2E), accent brass shifts to Antique Brass (#C9A45C) for 7.04:1 AAA contrast while primary copy renders in Warm Alabaster (#F8F7F4).",
+        darkBtn: "Request Partnership Deck"
+      },
+      tr: {
+        heroEyebrow: "Kurumsal Editoryal · Yön 1",
+        heroTitle: "Kurumsal güven için modern diplomatik otorite.",
+        heroLead: "Bosphorus Collective’in amiral gemisi konferanslarını, okul iş birliklerini ve uluslararası etkinliklerini Türkçe ve İngilizce tek çatı altında birleştiren görsel sistem.",
+        typeH1: "Kurumsal Konferanslar",
+        typeH2: "Öncü Okulların Güvenilir Ortağı",
+        typeH3: "BCMUN 2026 — Belek, Antalya",
+        typeBody: "Okul teklifleri, veli bilgilendirme kılavuzları ve çift dilli etkinlik siteleri için yüksek okunabilirlik gözetilerek tasarlandı.",
+        typeLabel: "Başvurular Açık · 2026 Akademik Sezonu",
+        compTitle: "Yeniden Kullanılabilir Web Bileşenleri",
+        btnPrimary: "İş Birliği Başlatın",
+        btnSecondary: "Yaklaşan Etkinlikler",
+        stat1: "İstanbul’da Kuruluş",
+        stat2: "Ağırlanan Katılımcı",
+        stat3: "Ulaşılan İl (Türkiye)",
+        div1Title: "Diplomatik ve Akademik Programlar",
+        div1Body: "Analitik derinlik odağında tasarlanan MUN, EYP, Erasmus+ projeleri ve okul eğitim günleri.",
+        div2Title: "Zirveler ve Uluslararası Turlar",
+        div2Body: "Konaklamalı konferanslar, paneller ve uluslararası delegasyonlar için uçtan uca organizasyon.",
+        div3Title: "Fuar ve Marka Platformları",
+        div3Body: "Üniversiteleri ve markaları doğru gençlik kitleleriyle buluşturan kurumsal sergi deneyimleri.",
+        divLink: "Bölümü incele →",
+        quoteText: "“Organizasyon titizliği, eğitim derinliği ve öğrenci mentorluğu açısından tüm delegasyonumuz için son derece güven veren bir konferans deneyimi sundular.”",
+        quoteRole: "Liseler Yabancı Dil Koordinatörü · İhlas Koleji",
+        formTitle: "İş Birliği veya Bilgi Talebi",
+        lblType: "Talep Türü (Doğru Ekibe Yönlendirilir)",
+        lblName: "Ad Soyad *",
+        lblOrg: "Okul / Kurum Adı *",
+        lblEmail: "Kurumsal E-posta *",
+        lblPhone: "Telefon / WhatsApp *",
+        lblKvkk: "KVKK Aydınlatma Metni’ni okudum ve talebime dönüş yapılması amacıyla iletişim bilgilerimin işlenmesini onaylıyorum.",
+        formSubmit: "Talebi Ekibe İlet",
+        darkTitle: "Yüksek etki gerektiren kapaklar, kapanış çağrıları ve kurumsal alt bilgi için.",
+        darkBody: "Koyu lacivert zemin (#0F1D2E) üzerinde pirinç vurgu, 7.04:1 AAA kontrast için Antik Pirinç (#C9A45C) tonuna geçer; ana metin Sıcak Alabaster (#F8F7F4) kalır.",
+        darkBtn: "Sponsorluk Sunumu Talep Et"
+      }
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (copy[lang][key]) el.textContent = copy[lang][key];
+        });
+        showToast(lang === 'tr' ? 'Türkçe önizleme etkin' : 'English preview active');
+      });
+    });
+
+    document.querySelectorAll('.swatch[data-copy]').forEach(card => {
+      card.addEventListener('click', async () => {
+        const hex = card.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(hex);
+        } catch (e) {}
+        showToast(`Copied ${hex}`);
+      });
+    });
+  </script>
+</body>
+</html>

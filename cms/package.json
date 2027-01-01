@@ -1,0 +1,21 @@
+{
+  "name": "bosphorus-collective-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity v3 Studio for managing Bosphorus Collective events, photo galleries, testimonials, and partners.",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.70.0",
+    "styled-components": "^6.1.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,52 @@
+/* Bosphorus Collective, Night crossing. Version 1, 29 December 2026.
+   Load this file after the CSS in the design guide: it keeps the same colour names and replaces the title styles.
+
+   Font: download Archivo from fonts.google.com/specimen/Archivo and put this one file on your own site:
+   Archivo-VariableFont_wdth,wght.ttf, renamed to archivo.ttf. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --gece: #000E29;
+  --lacivert: #131C2D;
+  --celik: #344564;
+  --beyaz: #FFFFFF;
+  --soguk-mavi: #8FA3BF;
+  --acik-mavi: #B9C7DA;
+  --buz: #DCE4EE;
+  --soguk-beyaz: #F3F6FA;
+  --altin: #DCC079; /* new. Only on dark, and only for one thing per page */
+
+  --boy-acilis: clamp(36px, 5vw, 72px); /* homepage opening only */
+  --boy-buyuk: clamp(36px, 3.9vw, 56px);
+  --boy-baslik: clamp(26px, 2.5vw, 36px);
+  --boy-alt: clamp(20px, 1.7vw, 24px);
+  --boy-metin: 17px;
+  --boy-kucuk: 14px;
+}
+@media (min-width: 761px) { :root { --boy-metin: 18px; } }
+
+body { font-family: "Archivo", Arial, sans-serif; font-size: var(--boy-metin); line-height: 1.55; color: var(--lacivert); }
+
+h1, h2, h3, .baslik, .rakamlar strong, .adimlar h3 {
+  font-stretch: 125%;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+h1, .baslik { font-size: var(--boy-buyuk); line-height: 1.05; }
+.baslik.ana-sayfa { font-size: var(--boy-acilis); }
+h2 { font-size: var(--boy-baslik); line-height: 1.1; }
+h3 { font-size: var(--boy-alt); line-height: 1.25; letter-spacing: 0; }
+.adimlar h3 { font-size: 20px; letter-spacing: 0; }
+.rakamlar strong { font-size: var(--boy-baslik); line-height: 1.1; font-variant-numeric: tabular-nums; }
+small, .kucuk { font-size: var(--boy-kucuk); font-weight: 500; line-height: 1.45; }
+
+/* The one gold button on a dark page. Leave it out if something else is already gold. */
+.koyu .dugme.altin { background: var(--altin); color: var(--lacivert); }
+.koyu .dugme.altin:hover { background: var(--beyaz); }

@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bosphorus Collective — Brand Guidelines v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: 297mm 210mm;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E2DFD9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0F1D2E;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .page {
+      width: 297mm;
+      height: 210mm;
+      overflow: hidden;
+      position: relative;
+      background: #F8F7F4;
+      color: #0F1D2E;
+      padding: 12.5mm 17mm 11.5mm;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .page--dark {
+      background: #0F1D2E;
+      color: #F8F7F4;
+    }
+    .page--stone {
+      background: #EFECE6;
+    }
+
+    /* Running Header & Footer */
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 3.2mm;
+      border-bottom: 1px solid rgba(15, 29, 46, 0.14);
+      margin-bottom: 4.5mm;
+      flex-shrink: 0;
+    }
+    .p-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A6526;
+    }
+    .p-head-right {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #5F6B7A;
+      letter-spacing: 0.02em;
+    }
+    .p-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(15, 29, 46, 0.12);
+      font-size: 10px;
+      color: #5F6B7A;
+      flex-shrink: 0;
+      margin-top: 3.5mm;
+    }
+    .p-num {
+      font-weight: 600;
+      color: #0F1D2E;
+      font-variant-numeric: tabular-nums;
+    }
+    .p-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 0;
+    }
+
+    h1.doc-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 54px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: #F8F7F4;
+    }
+    h2.page-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 2.5mm;
+      color: #0F1D2E;
+    }
+    .page-lead {
+      font-size: 12px;
+      color: #475467;
+      margin: 0 0 4mm;
+      max-width: 195mm;
+      line-height: 1.48;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 29, 46, 0.12);
+      border-radius: 8px;
+      padding: 4.5mm 5mm;
+    }
+    .card-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 1.5mm;
+      color: #0F1D2E;
+    }
+    .eyebrow-sm {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A6526;
+      display: block;
+      margin-bottom: 1.2mm;
+    }
+
+    /* Tables */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    table.clean-table th {
+      text-align: left;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5F6B7A;
+      padding: 2.2mm 3mm;
+      border-bottom: 1.5px solid #0F1D2E;
+    }
+    table.clean-table td {
+      padding: 1.9mm 3mm;
+      border-bottom: 1px solid rgba(15, 29, 46, 0.1);
+      vertical-align: top;
+      color: #475467;
+    }
+    table.clean-table td strong {
+      color: #0F1D2E;
+    }
+
+    /* Cover specifics */
+    .cover-bg-mark {
+      position: absolute;
+      right: -18mm;
+      bottom: -30mm;
+      width: 195mm;
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .cover-rule {
+      width: 28mm;
+      height: 2px;
+      background: #C9A45C;
+      margin: 6mm 0;
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6mm;
+      border-top: 1px solid rgba(248, 247, 244, 0.18);
+      padding-top: 5mm;
+      font-size: 11px;
+    }
+    .cover-meta-k {
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #C9A45C;
+      font-weight: 600;
+      margin-bottom: 1mm;
+    }
+    .cover-meta-v {
+      color: #F8F7F4;
+      font-weight: 500;
+    }
+
+    /* Grid utilities */
+    .g-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .g-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+    .g-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+    .g-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; }
+
+    /* Swatches */
+    .sw-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 29, 46, 0.12);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .sw-block {
+      height: 20mm;
+      width: 100%;
+      border-bottom: 1px solid rgba(15, 29, 46, 0.08);
+    }
+    .sw-body {
+      padding: 2.5mm 3mm 2.8mm;
+      font-size: 10px;
+      line-height: 1.38;
+    }
+    .sw-name { font-weight: 700; color: #0F1D2E; font-size: 10.5px; display: block; }
+    .sw-hex { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; color: #475467; display: block; margin-top: 0.6mm; }
+    .sw-badge {
+      display: inline-block;
+      margin-top: 1.4mm;
+      font-size: 8.8px;
+      font-weight: 600;
+      padding: 0.5mm 1.8mm;
+      border-radius: 99px;
+      background: #ECFDF3;
+      color: #166534;
+    }
+
+    /* Do / Don't boxes */
+    .dont-box {
+      background: #FEF3F2;
+      border: 1px solid rgba(180, 35, 24, 0.25);
+      border-radius: 7px;
+      padding: 2.6mm 3mm;
+      text-align: center;
+      font-size: 9.6px;
+      color: #7A271A;
+      line-height: 1.35;
+    }
+    .dont-stage {
+      height: 13.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 4px;
+      margin-bottom: 1.6mm;
+      overflow: hidden;
+    }
+
+    /* Wireframe boxes */
+    .wf-sec {
+      border: 1px solid rgba(15, 29, 46, 0.16);
+      border-radius: 5px;
+      padding: 2.2mm 3.2mm;
+      margin-bottom: 2.1mm;
+      display: grid;
+      grid-template-columns: 16mm 44mm 1fr;
+      gap: 3mm;
+      align-items: center;
+      font-size: 10.2px;
+      background: #FFFFFF;
+    }
+    .wf-sec--stone { background: #EFECE6; }
+    .wf-sec--navy { background: #0F1D2E; color: #F8F7F4; border-color: #0F1D2E; }
+    .wf-idx {
+      font-family: ui-monospace, Menlo, monospace;
+      font-weight: 700;
+      font-size: 10px;
+      color: #8A6526;
+    }
+    .wf-sec--navy .wf-idx { color: #C9A45C; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== PAGE 1: COVER ===================== -->
+  <section class="page page--dark">
+    <!-- Subtle official Bosphorus Collective bridge watermark -->
+    <img class="cover-bg-mark" src="../assets/bosphorus-bridge-mark-gold.png" alt="" aria-hidden="true">
+
+    <!-- Top Lockup -->
+    <div style="display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2;">
+      <img src="../assets/bosphorus-logo-horizontal-white.png" alt="Bosphorus Collective" style="height:48px; width:auto; display:block;">
+      <span style="font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:#B8C4D4; font-weight:500;">Brand Identity &amp; Design System</span>
+    </div>
+
+    <!-- Center Title Block -->
+    <div style="position:relative; z-index:2; max-width:190mm; margin-top:-6mm;">
+      <span style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#C9A45C; font-weight:600; display:block; margin-bottom:5mm;">Visual Guidelines · Version 1.0</span>
+      <h1 class="doc-title">Brand Identity &amp;<br>Design System</h1>
+      <div class="cover-rule"></div>
+      <p style="font-size:15px; line-height:1.55; color:#B8C4D4; max-width:142mm; margin:0;">
+        A unified institutional foundation for Bosphorus Collective’s website, flagship conferences, school partnerships, sponsorship decks, and bilingual Turkish/English communications.
+      </p>
+    </div>
+
+    <!-- Bottom Metadata Strip -->
+    <div class="cover-grid" style="position:relative; z-index:2;">
+      <div>
+        <div class="cover-meta-k">Direction</div>
+        <div class="cover-meta-v">Institutional Editorial</div>
+      </div>
+      <div>
+        <div class="cover-meta-k">Typography</div>
+        <div class="cover-meta-v">Source Serif 4 &amp; Inter</div>
+      </div>
+      <div>
+        <div class="cover-meta-k">Languages</div>
+        <div class="cover-meta-v">English &amp; Türkçe (latin-ext)</div>
+      </div>
+      <div>
+        <div class="cover-meta-k">Edition</div>
+        <div class="cover-meta-v">2026 · Istanbul, Türkiye</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 2: BRAND ESSENCE & PRINCIPLES ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">01 · Brand Essence &amp; Strategy</span>
+      <span class="p-head-right">Bosphorus Collective · Brand Guidelines v1.0</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">From student-club appearance to institutional authority.</h2>
+      <p class="page-lead">
+        Founded in 2019 with Boğaziçi and Bahçeşehir University heritage, Bosphorus Collective has hosted <strong>20,000+ participants across all 81 provinces of Türkiye</strong>. This identity aligns our visual credibility with the real scale of our events.
+      </p>
+
+      <!-- Before -> After Table -->
+      <div class="card" style="padding:2.8mm 4.2mm; margin-bottom:4mm;">
+        <span class="eyebrow-sm" style="margin-bottom:1.5mm;">Strategic Shift — Fixing the Trust Gap</span>
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">Dimension</th>
+              <th style="width:38%;">Old Wix Website</th>
+              <th style="width:40%;">New Brand Direction (v1.0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Headline Identity</strong></td>
+              <td>Framed as a youth/student club with vague slogan “Defining the Path.”</td>
+              <td><strong>Institutional academic &amp; event partner</strong> — university roots kept as heritage.</td>
+            </tr>
+            <tr>
+              <td><strong>Homepage Proof</strong></td>
+              <td>Stock Bosphorus Bridge + contact form only. Zero metrics or logos.</td>
+              <td>Clear positioning + <strong>2019 · 20,000+ · 81 Provinces</strong> + partner school logos.</td>
+            </tr>
+            <tr>
+              <td><strong>Core Divisions</strong></td>
+              <td>Static Canva PNGs with identical copy-pasted subtitle on all three cards.</td>
+              <td><strong>Live HTML division system</strong> (BC Academics, BC Events, BC Expo) — SEO ready.</td>
+            </tr>
+            <tr>
+              <td><strong>Lead &amp; Trust Flow</strong></td>
+              <td>Wix links on social icons, 404 legal pages, exits to Google Forms &amp; Excel.</td>
+              <td>Official socials, KVKK/legal pages, leadership bios, <strong>CRM-routed intake</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 Apple HIG-Inspired Design Principles -->
+      <span class="eyebrow-sm" style="margin-bottom:1.8mm;">Five Design Principles (Adapted from Apple HIG Discipline)</span>
+      <div class="g-5">
+        <div class="card" style="padding:3mm 3.2mm;">
+          <div style="font-size:15px; font-family:'Source Serif 4',serif; font-weight:700; color:#8A6526; margin-bottom:1mm;">01</div>
+          <div class="card-title" style="font-size:13px;">Purpose</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Every section guides a school, sponsor, or delegate to one clear next step. Zero filler.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.2mm;">
+          <div style="font-size:15px; font-family:'Source Serif 4',serif; font-weight:700; color:#8A6526; margin-bottom:1mm;">02</div>
+          <div class="card-title" style="font-size:13px;">Simplicity</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">90–95% calm neutral canvas, generous whitespace, and one primary button per view.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.2mm;">
+          <div style="font-size:15px; font-family:'Source Serif 4',serif; font-weight:700; color:#8A6526; margin-bottom:1mm;">03</div>
+          <div class="card-title" style="font-size:13px;">Craft</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Optical serif headings, crisp 1px hairlines, aligned grids, and zero spelling errors.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.2mm;">
+          <div style="font-size:15px; font-family:'Source Serif 4',serif; font-weight:700; color:#8A6526; margin-bottom:1mm;">04</div>
+          <div class="card-title" style="font-size:13px;">Flexibility</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Responsive from 390px phone to 1440px desktop, built for both EN and TR copy lengths.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.2mm;">
+          <div style="font-size:15px; font-family:'Source Serif 4',serif; font-weight:700; color:#8A6526; margin-bottom:1mm;">05</div>
+          <div class="card-title" style="font-size:13px;">Responsibility</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">WCAG AA/AAA contrast, min 13px text, KVKK compliance, and safeguarding transparency.</div>
+        </div>
+      </div>
+
+      <!-- Bottom Buyer strip -->
+      <div class="g-3" style="margin-top:3.5mm;">
+        <div style="background:#EFECE6; border-radius:6px; padding:2.5mm 3.5mm; font-size:10px; line-height:1.38;">
+          <strong style="color:#0F1D2E;">1. Schools &amp; Universities</strong><br>
+          <span style="color:#475467;">Need safety, academic rigor &amp; recurring delegation packs.</span>
+        </div>
+        <div style="background:#EFECE6; border-radius:6px; padding:2.5mm 3.5mm; font-size:10px; line-height:1.38;">
+          <strong style="color:#0F1D2E;">2. Corporate Sponsors</strong><br>
+          <span style="color:#475467;">Need audience reach (20,000+), prestige &amp; clear ROI decks.</span>
+        </div>
+        <div style="background:#EFECE6; border-radius:6px; padding:2.5mm 3.5mm; font-size:10px; line-height:1.38;">
+          <strong style="color:#0F1D2E;">3. Delegates &amp; Parents</strong><br>
+          <span style="color:#475467;">Need clear dates, venues, study guides &amp; transparent fees.</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>Bosphorus Collective — Institutional Editorial Identity</span>
+      <span class="p-num">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 3: LOGO SYSTEM ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">02 · Logo System</span>
+      <span class="p-head-right">Official Assets · Extracted from bosphoruscollective.com</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Official logo lockups, clear space, and misuse rules.</h2>
+      <p class="page-lead">
+        All marks below are the <strong>official Bosphorus Collective logos</strong> downloaded from <code>bosphoruscollective.com</code> — featuring the stacked champagne-gold master (<code>2250×1399</code>), white dark-ground header (<code>500×125</code>), plus crisp navy and square bridge-icon variants derived directly from the official pixels.
+      </p>
+
+      <!-- 3 Lockup panels -->
+      <div class="g-3" style="margin-bottom:3mm;">
+        <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3mm 4mm 2.6mm;">
+          <img src="../assets/bosphorus-logo-stacked-gold.png" alt="Official Stacked Gold Logo" style="height:20mm; width:auto; display:block;">
+          <span style="margin-top:2mm; font-size:9px; font-weight:600; color:#5F6B7A;">Official Stacked Gold · Light &amp; Dark</span>
+        </div>
+
+        <div class="card" style="background:#0F1D2E; border-color:#0F1D2E; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4.5mm 4mm 2.6mm;">
+          <img src="../assets/bosphorus-logo-horizontal-white.png" alt="Official Horizontal White Logo" style="height:13mm; width:auto; display:block;">
+          <span style="margin-top:4.5mm; font-size:9px; font-weight:600; color:#B8C4D4;">Official Horizontal White · Dark Only</span>
+        </div>
+
+        <div class="card" style="background:#EFECE6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3mm 4mm 2.6mm;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:3mm;">
+            <img src="../assets/bosphorus-logo-horizontal-navy.png" alt="Horizontal Navy Logo" style="height:11.5mm; width:auto; display:block;">
+            <span style="width:1px; height:10mm; background:rgba(15,29,46,0.2);"></span>
+            <img src="../assets/bosphorus-bridge-mark-gold.png" alt="Official Bridge Mark" style="height:19mm; width:19mm; object-fit:contain; display:block;">
+          </div>
+          <span style="margin-top:1.5mm; font-size:9px; font-weight:600; color:#5F6B7A;">Derived Light Navy &amp; Bridge Icon</span>
+        </div>
+      </div>
+
+      <!-- Clear space + Minimum sizes -->
+      <div class="g-2" style="margin-bottom:3mm;">
+        <div class="card" style="display:flex; align-items:center; justify-content:center; padding:3mm;">
+          <div style="border:1px dashed #8A6526; padding:4.2mm 8mm; position:relative; background:#F8F7F4;">
+            <span style="position:absolute; top:1mm; left:50%; transform:translateX(-50%); font-size:8px; color:#8A6526; font-weight:700;">0.5x</span>
+            <span style="position:absolute; bottom:1mm; left:50%; transform:translateX(-50%); font-size:8px; color:#8A6526; font-weight:700;">0.5x</span>
+            <span style="position:absolute; left:2mm; top:50%; transform:translateY(-50%); font-size:8px; color:#8A6526; font-weight:700;">0.5x</span>
+            <span style="position:absolute; right:2mm; top:50%; transform:translateY(-50%); font-size:8px; color:#8A6526; font-weight:700;">0.5x</span>
+            <img src="../assets/bosphorus-logo-stacked-gold.png" alt="Bosphorus Collective Clear Space" style="height:17.5mm; width:auto; display:block;">
+          </div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center; padding:3mm 4mm;">
+          <span class="eyebrow-sm">Clear Space, Sizing &amp; Vector Master Note</span>
+          <table class="clean-table" style="font-size:10.2px;">
+            <tbody>
+              <tr><td style="padding:1.4mm 2mm;"><strong>Clear Space</strong></td><td style="padding:1.4mm 2mm;">Keep padding ≥ <strong>0.5× wordmark height</strong> on all four sides.</td></tr>
+              <tr><td style="padding:1.4mm 2mm;"><strong>Horizontal Lockup</strong></td><td style="padding:1.4mm 2mm;">Min width: <strong>160px</strong> (digital) · <strong>42mm</strong> (print).</td></tr>
+              <tr><td style="padding:1.4mm 2mm;"><strong>Bridge Icon Mark</strong></td><td style="padding:1.4mm 2mm;">Min size: <strong>24px</strong> (favicon/avatar) · <strong>12mm</strong> (print).</td></tr>
+              <tr><td style="padding:1.4mm 2mm;"><strong>Print Action Note</strong></td><td style="padding:1.4mm 2mm;">Live site hosts PNGs only — request original <strong>.AI / .SVG</strong> vector master for large banners &amp; expo booths.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Misuse Tiles -->
+      <span class="eyebrow-sm" style="margin-bottom:1.5mm;">Logo Misuse — Never Do This</span>
+      <div class="g-4">
+        <div class="dont-box">
+          <div class="dont-stage">
+            <span style="font-family:'Source Serif 4',serif; font-weight:700; font-size:15px; display:inline-block; transform:scaleX(1.38) scaleY(0.75); color:#0F1D2E;">BOSPHORUS</span>
+          </div>
+          <strong>✕ Never stretch or squish</strong><br>Always scale proportionally.
+        </div>
+        <div class="dont-box">
+          <div class="dont-stage">
+            <span style="font-family:'Source Serif 4',serif; font-weight:700; font-size:16px; color:#FF006E;">BOSPHORUS</span>
+          </div>
+          <strong>✕ Never recolor off-brand</strong><br>Use Navy, White, or Gold only.
+        </div>
+        <div class="dont-box">
+          <div class="dont-stage" style="background:linear-gradient(135deg,#8A6526,#5F6B7A);">
+            <span style="font-family:'Source Serif 4',serif; font-weight:600; font-size:15px; color:#0F1D2E; opacity:0.55;">BOSPHORUS</span>
+          </div>
+          <strong>✕ Never place low-contrast</strong><br>Never put white logo on light bg.
+        </div>
+        <div class="dont-box">
+          <div class="dont-stage">
+            <span style="font-family:'Source Serif 4',serif; font-weight:700; font-size:16px; color:#0F1D2E; text-shadow:3px 4px 5px rgba(15,29,46,0.45);">BOSPHORUS</span>
+          </div>
+          <strong>✕ Never add extra shadows</strong><br>Keep reproduction clean and flat.
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>Assets: <code>stacked-gold.png</code> · <code>horizontal-white.png</code> · <code>horizontal-navy.png</code> · <code>bridge-mark-gold.png</code></span>
+      <span class="p-num">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 4: SUB-BRAND ARCHITECTURE ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">03 · Brand Architecture</span>
+      <span class="p-head-right">Unified Master Brand + Three Divisions</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">One master brand. Three clear divisions. Zero confusion.</h2>
+      <p class="page-lead">
+        Instead of giving every event its own random Canva look (like the old SANKO COP31 visual clash), every division and flagship conference inherits the exact same Alabaster / Navy / Brass system — separated cleanly by role labels.
+      </p>
+
+      <!-- Hierarchy Diagram -->
+      <div class="card" style="background:#0F1D2E; border-color:#0F1D2E; text-align:center; padding:5.5mm; margin-bottom:3mm;">
+        <span style="font-size:9.5px; letter-spacing:0.12em; text-transform:uppercase; color:#C9A45C; font-weight:600;">Master Endorsing Brand</span>
+        <div style="font-family:'Source Serif 4',serif; font-size:26px; font-weight:600; color:#F8F7F4; letter-spacing:0.06em; margin-top:1mm;">BOSPHORUS COLLECTIVE</div>
+        <div style="font-size:10.5px; color:#B8C4D4; margin-top:1mm;">Trust · Governance · Shared Typography &amp; Palette · Single Website &amp; CRM</div>
+      </div>
+
+      <!-- Connector line SVG -->
+      <svg viewBox="0 0 900 22" width="100%" height="18" style="display:block; margin-bottom:2mm;">
+        <path d="M450 0V11M150 11H750M150 11V22M450 11V22M750 11V22" stroke="#8A6526" stroke-width="1.5" fill="none"/>
+      </svg>
+
+      <!-- 3 Division Cards -->
+      <div class="g-3" style="margin-bottom:5mm;">
+        <div class="card" style="box-shadow: inset 0 3px 0 #0F2A44; padding-top:5mm;">
+          <div style="display:flex; align-items:center; gap:3mm; margin-bottom:3mm; padding-bottom:2.5mm; border-bottom:1px solid rgba(15,29,46,0.1);">
+            <span style="font-family:'Source Serif 4',serif; font-size:19px; font-weight:700; color:#0F1D2E;">BC</span>
+            <span style="width:1px; height:16px; background:rgba(15,29,46,0.2);"></span>
+            <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8A6526;">Academics</span>
+          </div>
+          <div class="card-title">Intellectual Programming</div>
+          <p style="font-size:10.8px; color:#475467; margin:0 0 3mm;">Model United Nations (MUN), EYP, Erasmus+ projects, academic handbooks, and school training days.</p>
+          <div style="font-size:9.8px; color:#5F6B7A; background:#F8F7F4; padding:2mm 2.6mm; border-radius:4px;"><strong>Primary Buyer:</strong> Schools, Advisors, Students</div>
+        </div>
+
+        <div class="card" style="border-top:3px solid #0F2A44;">
+          <div style="display:flex; align-items:center; gap:3mm; margin-bottom:3mm; padding-bottom:2.5mm; border-bottom:1px solid rgba(15,29,46,0.1);">
+            <span style="font-family:'Source Serif 4',serif; font-size:19px; font-weight:700; color:#0F1D2E;">BC</span>
+            <span style="width:1px; height:16px; background:rgba(15,29,46,0.2);"></span>
+            <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8A6526;">Events</span>
+          </div>
+          <div class="card-title">Full-Scale Execution</div>
+          <p style="font-size:10.8px; color:#475467; margin:0 0 3mm;">5-star residential conferences, high-level summits, panels, international study tours, and institutional gatherings.</p>
+          <div style="font-size:9.8px; color:#5F6B7A; background:#F8F7F4; padding:2mm 2.6mm; border-radius:4px;"><strong>Primary Buyer:</strong> Institutions, Delegations</div>
+        </div>
+
+        <div class="card" style="border-top:3px solid #0F2A44;">
+          <div style="display:flex; align-items:center; gap:3mm; margin-bottom:3mm; padding-bottom:2.5mm; border-bottom:1px solid rgba(15,29,46,0.1);">
+            <span style="font-family:'Source Serif 4',serif; font-size:19px; font-weight:700; color:#0F1D2E;">BC</span>
+            <span style="width:1px; height:16px; background:rgba(15,29,46,0.2);"></span>
+            <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8A6526;">Expo</span>
+          </div>
+          <div class="card-title">Exhibition &amp; Sponsorship</div>
+          <p style="font-size:10.8px; color:#475467; margin:0 0 3mm;">Curated exhibition platforms connecting universities, corporate sponsors, and brands directly with youth audiences.</p>
+          <div style="font-size:9.8px; color:#5F6B7A; background:#F8F7F4; padding:2mm 2.6mm; border-radius:4px;"><strong>Primary Buyer:</strong> Brands, Universities, CSR</div>
+        </div>
+      </div>
+
+      <!-- Co-Branded Partner Rule -->
+      <div class="card" style="background:#EFECE6; border-color:rgba(15,29,46,0.14); display:grid; grid-template-columns:1.1fr 0.9fr; gap:6mm; align-items:center;">
+        <div>
+          <span class="eyebrow-sm">Co-Branded Flagship &amp; Partner Event Rule</span>
+          <div class="card-title" style="margin-bottom:1.5mm;">How to handle events like BCMUN 2026 &amp; SANKO COP31</div>
+          <p style="font-size:10.8px; color:#475467; margin:0;">
+            Every flagship lives at <code>bosphoruscollective.com/events/&lt;slug&gt;</code> inside the <strong>exact same typography and layout grid</strong>. Place the partner school logo cleanly beside the BC lockup separated by a thin 1px vertical hairline — never switch to low-contrast clip-art backgrounds.
+          </p>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid rgba(15,29,46,0.12); border-radius:6px; padding:4.5mm 5mm; display:flex; align-items:center; justify-content:center; gap:5mm;">
+          <span style="font-family:'Source Serif 4',serif; font-weight:600; font-size:13px; color:#0F1D2E; letter-spacing:0.04em;">BOSPHORUS<br><span style="font-family:'Inter',sans-serif; font-size:8.5px; letter-spacing:0.24em; color:#5F6B7A;">COLLECTIVE</span></span>
+          <span style="width:1px; height:28px; background:rgba(15,29,46,0.22);"></span>
+          <span style="font-size:10px; font-weight:600; color:#5F6B7A; letter-spacing:0.06em; text-transform:uppercase; border:1px dashed rgba(15,29,46,0.28); padding:2mm 4mm; border-radius:4px;">Partner Logo</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>Rule: Differentiate divisions by label &amp; content — never by mismatched random colors</span>
+      <span class="p-num">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 5: COLOR SYSTEM ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">04 · Color System</span>
+      <span class="p-head-right">WCAG 2.1 AA / AAA Verified Palette</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Calm neutral surfaces. Deep authority. Disciplined brass.</h2>
+
+      <!-- 90/7/3 bar -->
+      <div style="display:flex; height:7mm; border-radius:99px; overflow:hidden; border:1px solid rgba(15,29,46,0.15); margin-bottom:2mm;">
+        <div style="width:90%; background:#F8F7F4;"></div>
+        <div style="width:7%; background:#0F1D2E;"></div>
+        <div style="width:3%; background:#8A6526;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:#475467; margin-bottom:5mm;">
+        <span><strong>90–95% Neutral Canvas:</strong> Alabaster, Pure White &amp; Soft Stone</span>
+        <span><strong>5–7% Brand Navy:</strong> Ink, CTAs &amp; Footer</span>
+        <span><strong>&lt;3% Brass Accent:</strong> Hairlines &amp; Eyebrows only</span>
+      </div>
+
+      <!-- Row 1: Grounds -->
+      <span class="eyebrow-sm" style="margin-bottom:2mm;">Primary Grounds &amp; Surfaces</span>
+      <div class="g-5" style="margin-bottom:4.5mm;">
+        <div class="sw-card">
+          <div class="sw-block" style="background:#F8F7F4;"></div>
+          <div class="sw-body"><span class="sw-name">Warm Alabaster</span><span class="sw-hex">#F8F7F4 · 248,247,244</span><span class="sw-hex">--bg-canvas</span><span class="sw-badge">Main Canvas</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#FFFFFF;"></div>
+          <div class="sw-body"><span class="sw-name">Pure White</span><span class="sw-hex">#FFFFFF · 255,255,255</span><span class="sw-hex">--bg-surface</span><span class="sw-badge">Cards &amp; Panels</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#EFECE6;"></div>
+          <div class="sw-body"><span class="sw-name">Soft Stone</span><span class="sw-hex">#EFECE6 · 239,236,230</span><span class="sw-hex">--bg-subtle</span><span class="sw-badge">Alt Sections</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#0F1D2E;"></div>
+          <div class="sw-body"><span class="sw-name">Deep Navy</span><span class="sw-hex">#0F1D2E · 15,29,46</span><span class="sw-hex">--bg-dark</span><span class="sw-badge">15.4:1 AAA</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#172A42;"></div>
+          <div class="sw-body"><span class="sw-name">Elevated Navy</span><span class="sw-hex">#172A42 · 23,42,66</span><span class="sw-hex">--bg-dark-elevated</span><span class="sw-badge">Dark Cards</span></div>
+        </div>
+      </div>
+
+      <!-- Row 2: Text, Action, Accent -->
+      <span class="eyebrow-sm" style="margin-bottom:2mm;">Text Ink, Primary Action &amp; Prestige Accent</span>
+      <div class="g-5" style="margin-bottom:5mm;">
+        <div class="sw-card">
+          <div class="sw-block" style="background:#475467;"></div>
+          <div class="sw-body"><span class="sw-name">Slate Secondary</span><span class="sw-hex">#475467 · 71,84,103</span><span class="sw-hex">--ink-secondary</span><span class="sw-badge">7.1:1 AAA</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#5F6B7A;"></div>
+          <div class="sw-body"><span class="sw-name">Muted Slate</span><span class="sw-hex">#5F6B7A · 95,107,122</span><span class="sw-hex">--ink-muted</span><span class="sw-badge">5.05:1 AA</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#0F2A44;"></div>
+          <div class="sw-body"><span class="sw-name">Bosphorus CTA</span><span class="sw-hex">#0F2A44 · 15,42,68</span><span class="sw-hex">--brand-primary</span><span class="sw-badge">14.3:1 AAA</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#8A6526;"></div>
+          <div class="sw-body"><span class="sw-name">Burnished Brass</span><span class="sw-hex">#8A6526 · 138,101,38</span><span class="sw-hex">--accent-brass</span><span class="sw-badge">5.05:1 AA Light</span></div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-block" style="background:#C9A45C;"></div>
+          <div class="sw-body"><span class="sw-name">Antique Brass</span><span class="sw-hex">#C9A45C · 201,164,92</span><span class="sw-hex">--accent-brass-dark</span><span class="sw-badge">7.04:1 on Navy</span></div>
+        </div>
+      </div>
+
+      <!-- Bottom Semantic + Guardrails -->
+      <div class="g-2">
+        <div class="card" style="padding:3.5mm 4.5mm;">
+          <span class="eyebrow-sm">Semantic Status Colors (Forms &amp; Events)</span>
+          <div style="display:flex; gap:3mm; margin-top:2mm;">
+            <span style="background:#ECFDF3; color:#166534; font-weight:600; font-size:10px; padding:1.6mm 3.5mm; border-radius:99px;">● Open · #166534</span>
+            <span style="background:#FEF9EC; color:#9A5B13; font-weight:600; font-size:10px; padding:1.6mm 3.5mm; border-radius:99px;">● Limited · #9A5B13</span>
+            <span style="background:#FEF3F2; color:#B42318; font-weight:600; font-size:10px; padding:1.6mm 3.5mm; border-radius:99px;">● Closed · #B42318</span>
+          </div>
+        </div>
+        <div class="card" style="padding:3.5mm 4.5mm; border-left:3px solid #8A6526;">
+          <span class="eyebrow-sm">Strict Guardrails</span>
+          <div style="font-size:10.3px; color:#475467; line-height:1.45;">
+            <strong>Zero pure #000000</strong> (always Deep Navy #0F1D2E) · <strong>Zero violet, purple, or neon gradients</strong> · Never use light brass <code>#C9A45C</code> as text on white backgrounds.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>All tokens defined verbatim in <code>tokens/tokens.css</code> &amp; <code>tokens/tokens.json</code></span>
+      <span class="p-num">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 6: TYPOGRAPHY ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">05 · Typography System</span>
+      <span class="p-head-right">Source Serif 4 + Inter · Full Turkish (latin-ext)</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Two timeless Google Fonts built for global &amp; Turkish clarity.</h2>
+      <p class="page-lead">
+        Free for commercial web &amp; print. Replaces the old site’s 7+ mismatched fonts with an authoritative editorial serif for headlines paired with Apple-grade sans precision for UI, forms, and aligned metrics.
+      </p>
+
+      <div style="display:grid; grid-template-columns:1.38fr 0.62fr; gap:5mm; align-items:stretch;">
+        <!-- Type Scale Table -->
+        <div class="card" style="padding:3.5mm 5mm;">
+          <span class="eyebrow-sm" style="margin-bottom:2mm;">Live Rendered Type Scale (Web Reference)</span>
+          <table class="clean-table">
+            <tbody>
+              <tr>
+                <td style="width:30%;"><strong>H1 · Display</strong><br>Source Serif 4 · 56px / 36px</td>
+                <td style="font-family:'Source Serif 4',serif; font-size:27px; font-weight:600; color:#0F1D2E; line-height:1.05; letter-spacing:-0.02em;">Defining Institutional Trust</td>
+              </tr>
+              <tr>
+                <td><strong>H2 · Section</strong><br>Source Serif 4 · 36px / 28px</td>
+                <td style="font-family:'Source Serif 4',serif; font-size:20px; font-weight:600; color:#0F1D2E; line-height:1.15;">Flagship Conferences &amp; Forums</td>
+              </tr>
+              <tr>
+                <td><strong>H3 · Card Title</strong><br>Source Serif 4 · 22px / 20px</td>
+                <td style="font-family:'Source Serif 4',serif; font-size:15.5px; font-weight:600; color:#0F1D2E;">BCMUN 2026 — Belek, Antalya</td>
+              </tr>
+              <tr>
+                <td><strong>Lead Paragraph</strong><br>Inter · 20px / 18px · 1.5</td>
+                <td style="font-size:12.5px; color:#475467;">High-trust academic conferences across Türkiye and abroad.</td>
+              </tr>
+              <tr>
+                <td><strong>Body Copy</strong><br>Inter · 16px · 1.6 · max 62ch</td>
+                <td style="font-size:11.5px; color:#0F1D2E;">Clear reading measure across proposals, handbooks, and event pages.</td>
+              </tr>
+              <tr>
+                <td><strong>Label / Eyebrow</strong><br>Inter · 13px (hard floor) · 500</td>
+                <td style="font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#8A6526;">BC ACADEMICS · REGISTRATION OPEN</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Turkish Proof & Metrics Box -->
+        <div style="display:flex; flex-direction:column; gap:4mm;">
+          <div class="card" style="background:#0F1D2E; border-color:#0F1D2E; color:#F8F7F4; flex:1; display:flex; flex-direction:column; justify-content:center;">
+            <span style="font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:#C9A45C; font-weight:600;">Turkish Character Proof (latin-ext)</span>
+            <div style="font-family:'Source Serif 4',serif; font-size:21px; font-weight:600; line-height:1.25; margin:3mm 0;">
+              İstanbul’da Çağdaş Eğitim ve Gençlik Zirveleri
+            </div>
+            <div style="font-size:12px; font-weight:500; color:#B8C4D4; border-top:1px solid rgba(248,247,244,0.16); padding-top:2.5mm;">
+              ğ Ğ · ş Ş · ı İ · ö Ö · ü Ü · ç Ç
+            </div>
+            <div style="font-size:9.8px; color:#B8C4D4; margin-top:2mm;">
+              Zero ugly Arial fallback on Turkish diacritics in either web browsers or printed PDFs.
+            </div>
+          </div>
+
+          <div class="card" style="padding:4mm 4.5mm;">
+            <span class="eyebrow-sm">Tabular Numbers (Metrics)</span>
+            <div style="font-family:'Inter',sans-serif; font-size:24px; font-weight:600; color:#0F2A44; font-variant-numeric:tabular-nums; margin:1.5mm 0;">
+              2019 · 20,000+ · 81
+            </div>
+            <div style="font-size:10px; color:#5F6B7A;">
+              Enable <code>tabular-nums</code> so participant counts, dates, and fee tables line up vertically.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Font loading bar -->
+      <div style="margin-top:4.5mm; background:#EFECE6; border-radius:6px; padding:3mm 4.5mm; font-size:10px; color:#475467;">
+        <strong style="color:#0F1D2E;">Canva &amp; Google Fonts Setup:</strong> Both <strong>Source Serif 4</strong> and <strong>Inter</strong> are available directly inside Canva, Figma, Webflow, Framer, and Google Fonts with zero licensing fees. Never use text smaller than <strong>13px</strong> on screen.
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>Display: <code>Source Serif 4</code> (400, 600, 700, Italic) · Body/UI: <code>Inter</code> (400, 500, 600, 700)</span>
+      <span class="p-num">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 7: LAYOUT, SPACING & UI COMPONENTS ===================== -->
+  <section class="page page--stone">
+    <div class="p-head">
+      <span class="p-eyebrow">06 · Grid, Spacing &amp; UI Components</span>
+      <span class="p-head-right">4px Base Scale · Hairlines Over Heavy Shadows</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Precision layout rhythm and live HTML building blocks.</h2>
+
+      <!-- Spacing Scale + 12-Col Grid -->
+      <div class="g-2" style="margin-bottom:5mm;">
+        <div class="card">
+          <span class="eyebrow-sm">Spacing Scale (4px Base Unit)</span>
+          <div style="display:flex; align-items:flex-end; gap:2.2mm; height:18mm; margin-top:2.5mm; border-bottom:1px solid rgba(15,29,46,0.14); padding-bottom:1.5mm;">
+            <div style="text-align:center;"><div style="width:4px; height:4px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">4</span></div>
+            <div style="text-align:center;"><div style="width:7px; height:8px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">8</span></div>
+            <div style="text-align:center;"><div style="width:9px; height:12px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">12</span></div>
+            <div style="text-align:center;"><div style="width:11px; height:16px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">16</span></div>
+            <div style="text-align:center;"><div style="width:13px; height:22px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">24</span></div>
+            <div style="text-align:center;"><div style="width:15px; height:28px; background:#0F2A44; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">32</span></div>
+            <div style="text-align:center;"><div style="width:17px; height:36px; background:#8A6526; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">48</span></div>
+            <div style="text-align:center;"><div style="width:19px; height:46px; background:#8A6526; margin:0 auto;"></div><span style="font-size:8px; color:#5F6B7A;">64</span></div>
+          </div>
+          <div style="font-size:9.8px; color:#475467; margin-top:2mm;">Also: <strong>96px</strong> &amp; <strong>128px</strong> for generous desktop section padding. Radii: <strong>4px</strong> (buttons) · <strong>8px</strong> (images) · <strong>12px</strong> (cards).</div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow-sm">12-Column Responsive Grid (Max 1280px)</span>
+          <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:1.5mm; height:16mm; margin:2.5mm 0 2mm;">
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+            <div style="background:rgba(15,42,68,0.12); border-radius:2px;"></div>
+          </div>
+          <div style="font-size:9.8px; color:#475467;">Desktop: <strong>12 cols · 24px gap · 80px side gutter</strong>. Mobile (390px): <strong>1-col stack · 12px gap · 24px margin</strong>. Equal left &amp; right edges always.</div>
+        </div>
+      </div>
+
+      <!-- Component Specimens -->
+      <div class="g-2" style="gap:5mm;">
+        <div style="display:flex; flex-direction:column; gap:4mm;">
+          <!-- Buttons & Pills -->
+          <div class="card">
+            <span class="eyebrow-sm">Buttons &amp; Status Badges</span>
+            <div style="display:flex; flex-wrap:wrap; gap:3mm; align-items:center; margin-top:2.5mm;">
+              <span style="background:#0F2A44; color:#F8F7F4; padding:2.6mm 5.5mm; border-radius:4px; font-size:11.5px; font-weight:500;">Partner With Us</span>
+              <span style="border:1px solid rgba(15,29,46,0.28); color:#0F1D2E; padding:2.6mm 5.5mm; border-radius:4px; font-size:11.5px; font-weight:500;">Explore Events</span>
+              <span style="background:#ECFDF3; color:#166534; padding:1.2mm 3mm; border-radius:99px; font-size:9.5px; font-weight:600;">● Open</span>
+            </div>
+            <div style="font-size:9.5px; color:#5F6B7A; margin-top:2.5mm;">One primary filled button per viewport. Label = Verb + Object.</div>
+          </div>
+
+          <!-- Stat Strip -->
+          <div class="card" style="display:grid; grid-template-columns:repeat(3,1fr); text-align:center; padding:4.5mm 3mm;">
+            <div style="border-right:1px solid rgba(15,29,46,0.12);">
+              <div style="font-family:'Source Serif 4',serif; font-size:24px; font-weight:600; color:#0F1D2E; font-variant-numeric:tabular-nums;">2019</div>
+              <div style="font-size:9.5px; color:#5F6B7A;">Founded</div>
+            </div>
+            <div style="border-right:1px solid rgba(15,29,46,0.12);">
+              <div style="font-family:'Source Serif 4',serif; font-size:24px; font-weight:600; color:#0F1D2E; font-variant-numeric:tabular-nums;">20,000+</div>
+              <div style="font-size:9.5px; color:#5F6B7A;">Participants</div>
+            </div>
+            <div>
+              <div style="font-family:'Source Serif 4',serif; font-size:24px; font-weight:600; color:#0F1D2E; font-variant-numeric:tabular-nums;">81</div>
+              <div style="font-size:9.5px; color:#5F6B7A;">Provinces</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:4mm;">
+          <!-- Division Card Specimen -->
+          <div class="card" style="padding:4.5mm 5mm;">
+            <span class="eyebrow-sm">BC Events</span>
+            <div class="card-title" style="font-size:16px;">Flagship Summits &amp; Study Tours</div>
+            <p style="font-size:10.5px; color:#475467; margin:0 0 2.5mm;">End-to-end execution for residential conferences, high-level panels, and international delegations.</p>
+            <span style="font-size:10.5px; font-weight:600; color:#0F2A44;">Explore division →</span>
+          </div>
+
+          <!-- Testimonial Specimen -->
+          <div class="card" style="border-top:3px solid #8A6526; padding:4.5mm 5mm;">
+            <p style="font-family:'Source Serif 4',serif; font-style:italic; font-size:12px; color:#0F1D2E; margin:0 0 2.5mm; line-height:1.45;">
+              “From academic depth to student mentorship, Bosphorus Collective delivered an exceptionally disciplined conference experience.”
+            </p>
+            <div style="font-size:10px;"><strong style="color:#0F1D2E;">Ömer Yavuz</strong> <span style="color:#5F6B7A;">· Coordinator, İhlas Koleji</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header rule note -->
+      <div class="card" style="margin-top:4.5mm; padding:3mm 5mm; display:flex; align-items:center; justify-content:space-between; font-size:10.2px;">
+        <span style="font-family:'Source Serif 4',serif; font-weight:600; color:#0F1D2E;">BOSPHORUS COLLECTIVE</span>
+        <span style="display:flex; align-items:center; gap:14px; color:#475467;">
+          <span>Services</span><span>Events</span><span>About</span><span>Contact</span>
+          <span style="border:1px solid rgba(15,29,46,0.2); border-radius:3px; padding:0.6mm 2.2mm; font-size:9px; font-weight:600; color:#0F1D2E;">TR | EN</span>
+        </span>
+        <span style="background:#0F2A44; color:#F8F7F4; padding:1.4mm 3.5mm; border-radius:4px; font-size:9.5px; font-weight:500;">Partner With Us</span>
+      </div>
+      <div style="font-size:9.5px; color:#5F6B7A; margin-top:1.5mm; text-align:center;">Opaque 72px header with 1px bottom hairline · Single primary CTA (no duplicate “Contact Us” link).</div>
+    </div>
+    <div class="p-foot">
+      <span>Hairline rule: <code>1px solid rgba(15, 29, 46, 0.12)</code> · Hover lift: <code>translateY(-2px)</code></span>
+      <span class="p-num">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 8: PHOTOGRAPHY & TRUST SIGNALS ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">07 · Photography &amp; Institutional Trust</span>
+      <span class="p-head-right">Real Evidence Beats Generic Stock</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Show real rooms, real leaders, and real institutional proof.</h2>
+      <p class="page-lead">
+        The single fastest upgrade to a premium impression is replacing repeated Pexels stock photos with crisp photography from real Bosphorus Collective conferences — paired with transparent legal and safeguarding credibility.
+      </p>
+
+      <div class="g-2" style="gap:5.5mm; margin-bottom:5.5mm;">
+        <!-- Photography Do / Don't -->
+        <div class="card">
+          <span class="eyebrow-sm">Photography Art Direction</span>
+          <table class="clean-table" style="margin-top:1.5mm;">
+            <thead>
+              <tr><th style="width:50%;">✓ Do (Premium &amp; Real)</th><th style="width:50%;">✕ Never (Kills Trust)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Real auditoriums, delegate debates, stage speakers &amp; 5-star hotel halls.</td>
+                <td>Repeating the same Pexels Bosphorus Bridge stock across 7 pages.</td>
+              </tr>
+              <tr>
+                <td>Consistent ratios: <strong>16:9</strong> Hero · <strong>4:3</strong> Events · <strong>4:5</strong> Portraits.</td>
+                <td>Random crops, squished logos, or mismatched thumbnail heights.</td>
+              </tr>
+              <tr>
+                <td>Live HTML text placed beside or under clean photography.</td>
+                <td>Exporting Canva PNG cards with sentences baked inside the image.</td>
+              </tr>
+              <tr>
+                <td>Descriptive filenames: <code>bcmun-2026-opening.webp</code> + real alt text.</td>
+                <td>Raw uploads like <code>WhatsApp Image 2026-02-23.jpeg</code> or <code>2.png</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Institutional Trust & KVKK -->
+        <div class="card">
+          <span class="eyebrow-sm">Mandatory Trust &amp; Compliance Checklist</span>
+          <div style="display:flex; flex-direction:column; gap:2.2mm; margin-top:2.5mm; font-size:10.6px; color:#475467;">
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">Official Social Accounts:</strong> Remove Wix links; link verified BC Instagram &amp; LinkedIn.</span></div>
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">Zero Wix Branding:</strong> Remove “Powered and secured by Wix” footer badge.</span></div>
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">Leadership Team Bios:</strong> Named founders &amp; directors with real portraits and credentials.</span></div>
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">Legal Entity &amp; Contact:</strong> Company title, Istanbul district, official email &amp; WhatsApp Business.</span></div>
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">KVKK &amp; Legal Pages (Live 200):</strong> KVKK Aydınlatma Metni, Privacy Policy, Terms &amp; Cookies.</span></div>
+            <div style="display:flex; gap:2.5mm;"><span style="color:#166534; font-weight:700;">☐</span><span><strong style="color:#0F1D2E;">Safeguarding Policy:</strong> Supervision &amp; hotel safety note for school principals &amp; parents.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tone of Voice quick guide -->
+      <div class="card" style="background:#EFECE6; display:grid; grid-template-columns:1fr 1fr 1fr; gap:5mm;">
+        <div>
+          <span class="eyebrow-sm">Tone of Voice</span>
+          <div style="font-size:10.5px; color:#0F1D2E; font-weight:600;">Calm, senior conference director.</div>
+          <div style="font-size:10px; color:#475467; margin-top:1mm;">Speak clearly to school principals, parents, and CSR directors — never hype or slang.</div>
+        </div>
+        <div>
+          <span class="eyebrow-sm">Button Naming</span>
+          <div style="font-size:10.5px; color:#166534; font-weight:600;">✓ “Request delegation pack”</div>
+          <div style="font-size:10px; color:#B42318; margin-top:1mm;">✕ “APPLY NOW!” or “Click here”</div>
+        </div>
+        <div>
+          <span class="eyebrow-sm">Bilingual Hygiene</span>
+          <div style="font-size:10.5px; color:#0F1D2E; font-weight:600;">Separate /en and /tr trees.</div>
+          <div style="font-size:10px; color:#475467; margin-top:1mm;">Never mix Turkish headings and English buttons on the same page.</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>Full details in <code>docs/01-brand-foundation.md</code> &amp; <code>docs/03-website-blueprint.md</code></span>
+      <span class="p-num">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 9: WEBSITE SITEMAP & WIREFRAME ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">08 · Website &amp; CRM Blueprint</span>
+      <span class="p-head-right">Migrating Off Legacy Classic Wix</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Homepage wireframe, scalable sitemap &amp; CRM intake flow.</h2>
+
+      <div style="display:grid; grid-template-columns:1.18fr 0.82fr; gap:6mm; align-items:start;">
+        <!-- Left: 6-section homepage wireframe -->
+        <div>
+          <span class="eyebrow-sm" style="margin-bottom:2.2mm;">6-Section Flagship Homepage Rhythm</span>
+          <div class="wf-sec">
+            <span class="wf-idx">SEC 01</span>
+            <strong>Hero + Proof Bar</strong>
+            <span style="color:#475467;">Alabaster · Headline, 2 CTAs, real auditorium photo + <code>2019 · 20,000+ · 81</code></span>
+          </div>
+          <div class="wf-sec">
+            <span class="wf-idx">SEC 02</span>
+            <strong>Partner Logo Strip</strong>
+            <span style="color:#475467;">Pure White · Approved school &amp; institution logos (SANKO, İhlas, etc.)</span>
+          </div>
+          <div class="wf-sec">
+            <span class="wf-idx">SEC 03</span>
+            <strong>Three Core Divisions</strong>
+            <span style="color:#475467;">Alabaster · Live HTML cards: BC Academics, BC Events, BC Expo</span>
+          </div>
+          <div class="wf-sec wf-sec--stone">
+            <span class="wf-idx">SEC 04</span>
+            <strong>Featured Flagships</strong>
+            <span style="color:#475467;">Soft Stone · BCMUN 2026, SANKO COP31 &amp; archive (CMS-driven)</span>
+          </div>
+          <div class="wf-sec">
+            <span class="wf-idx">SEC 05</span>
+            <strong>Educator Testimonials</strong>
+            <span style="color:#475467;">Alabaster · Verified quotes, typo-free, matched to EN or TR page</span>
+          </div>
+          <div class="wf-sec wf-sec--navy">
+            <span class="wf-idx">SEC 06</span>
+            <strong>Routed Inquiry + Footer</strong>
+            <span style="color:#B8C4D4;">Deep Navy · CRM-connected form, real socials, KVKK, zero Wix badge</span>
+          </div>
+
+          <!-- CRM Flow -->
+          <div class="card" style="margin-top:4mm; padding:3.8mm 4.5mm;">
+            <span class="eyebrow-sm">Lead-to-CRM Flow (Replaces Google Forms + Excel)</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:2mm; margin-top:2.5mm; font-size:9.8px; text-align:center;">
+              <div style="flex:1; background:#F8F7F4; border:1px solid rgba(15,29,46,0.14); border-radius:4px; padding:2.5mm 1.5mm;"><strong>Website Form</strong><br><span style="color:#5F6B7A;">Inquiry Selector + KVKK</span></div>
+              <span style="color:#8A6526; font-weight:700;">→</span>
+              <div style="flex:1; background:#F8F7F4; border:1px solid rgba(15,29,46,0.14); border-radius:4px; padding:2.5mm 1.5mm;"><strong>CRM Pipeline</strong><br><span style="color:#5F6B7A;">B2B or Delegate Ops</span></div>
+              <span style="color:#8A6526; font-weight:700;">→</span>
+              <div style="flex:1; background:#F8F7F4; border:1px solid rgba(15,29,46,0.14); border-radius:4px; padding:2.5mm 1.5mm;"><strong>WhatsApp + Email</strong><br><span style="color:#5F6B7A;">Tracked Team Inbox</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Clean Sitemap + CMS note -->
+        <div style="display:flex; flex-direction:column; gap:4mm;">
+          <div class="card" style="padding:4mm 4.8mm;">
+            <span class="eyebrow-sm">Clean Bilingual Sitemap (/en &amp; /tr)</span>
+            <pre style="font-family:ui-monospace, Menlo, monospace; font-size:9.8px; line-height:1.58; color:#0F1D2E; margin:2mm 0 0; white-space:pre-wrap;">bosphoruscollective.com/
+├── /                    Homepage
+├── /services            3 Divisions Hub
+│   ├── /academics       MUN, EYP, Training
+│   ├── /events          Summits &amp; Tours
+│   └── /expo            Exhibitions
+├── /events              CMS Events Hub
+│   ├── /bcmun-2026      Flagship Template
+│   └── /sanko-cop31     Partner Template
+├── /about               Story &amp; Leadership
+├── /partners            Logos &amp; Sponsors
+├── /contact             Routed Form &amp; Office
+└── /privacy · /terms · /kvkk</pre>
+          </div>
+
+          <div class="card" style="background:#EFECE6; padding:3.8mm 4.8mm;">
+            <span class="eyebrow-sm">Recommended Build Platforms</span>
+            <div style="font-size:10.3px; color:#475467; line-height:1.5;">
+              <strong style="color:#0F1D2E;">Webflow / Framer:</strong> Fastest launch; BD team edits events visually with clean CMS &amp; CRM webhooks.<br>
+              <strong style="color:#0F1D2E;">Next.js + CMS/Supabase:</strong> Best long-term scale for delegate portals &amp; automated invoicing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>CMS Collections: Events · Committees · Testimonials · Partners</span>
+      <span class="p-num">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 10: DELIVERABLES INDEX & QUICK-START ===================== -->
+  <section class="page">
+    <div class="p-head">
+      <span class="p-eyebrow">09 · Kit Index &amp; Quick-Start</span>
+      <span class="p-head-right">Everything Included in /Bosphorus</span>
+    </div>
+    <div class="p-body">
+      <h2 class="page-title">Clear index for founders, designers, and developers.</h2>
+
+      <div class="card" style="padding:2.5mm 4.2mm; margin-bottom:3.5mm;">
+        <table class="clean-table" style="font-size:10.5px;">
+          <thead>
+            <tr>
+              <th style="width:34%;">Deliverable Path</th>
+              <th style="width:44%;">What It Is (Plain English)</th>
+              <th style="width:22%;">Who Uses It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong><code>INDEX.md</code></strong></td><td>Table of contents &amp; step-by-step orientation for the entire folder.</td><td>Everyone (Start Here)</td></tr>
+            <tr><td><strong><code>brand-book/…Brand-Guidelines.pdf</code></strong></td><td>This 10-page visual presentation PDF covering every brand spec.</td><td>Founders · BD · Sponsors</td></tr>
+            <tr><td><strong><code>preview/brand-board.html</code></strong></td><td>Interactive browser page: click-to-copy HEX, live EN/TR toggle, UI preview.</td><td>Founders · Developers</td></tr>
+            <tr><td><strong><code>docs/01-brand-foundation.md</code></strong></td><td>Positioning, 3 buyer journeys, sub-brands, tone &amp; photography rules.</td><td>BD · Content Writers</td></tr>
+            <tr><td><strong><code>docs/02-design-system.md</code></strong></td><td>Apple HIG-adapted visual rules, contrast table, typography &amp; grids.</td><td>Designers · Developers</td></tr>
+            <tr><td><strong><code>docs/03-website-blueprint.md</code></strong></td><td>Sitemap, homepage plan, Event CMS model, CRM intake &amp; KVKK list.</td><td>Web Team · CRM Ops</td></tr>
+            <tr><td><strong><code>tokens/tokens.css</code> &amp; <code>.json</code></strong></td><td>Master design switches (colors, fonts, spacing) for any web/app build.</td><td>Web Developers · Figma</td></tr>
+            <tr><td><strong><code>assets/*.png</code></strong></td><td>Official Bosphorus Collective logos from website + derived navy/icon PNGs.</td><td>Designers · Developers</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="g-3" style="margin-bottom:3.5mm;">
+        <div class="card" style="padding:3mm 3.8mm;">
+          <span class="eyebrow-sm">Step 1 · Today</span>
+          <div class="card-title" style="font-size:13px;">Founder Sign-Off</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Share this PDF + open <code>brand-board.html</code>. Approve palette, fonts &amp; request original master <code>.AI/.SVG</code> logo for print.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.8mm;">
+          <span class="eyebrow-sm">Step 2 · 5 Minutes</span>
+          <div class="card-title" style="font-size:13px;">Canva Brand Kit</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Load the 5 HEX colors, set <strong>Source Serif 4 + Inter</strong>, and upload the official PNGs from <code>assets/</code>.</div>
+        </div>
+        <div class="card" style="padding:3mm 3.8mm;">
+          <span class="eyebrow-sm">Step 3 · Next Phase</span>
+          <div class="card-title" style="font-size:13px;">Site + CRM Build</div>
+          <div style="font-size:9.8px; color:#475467; line-height:1.38;">Collect real event photos &amp; bios, build responsive site from <code>tokens.css</code>, connect CRM + WhatsApp.</div>
+        </div>
+      </div>
+
+      <!-- Closing Deep Navy Band -->
+      <div style="background:#0F1D2E; border-radius:8px; padding:4.5mm 6.5mm; display:flex; justify-content:space-between; align-items:center; color:#F8F7F4;">
+        <div>
+          <span style="font-size:9.5px; letter-spacing:0.12em; text-transform:uppercase; color:#C9A45C; font-weight:600;">Ready for Approval · v1.0</span>
+          <div style="font-family:'Source Serif 4',serif; font-size:21px; font-weight:600; margin-top:1mm;">Bosphorus Collective — Built to Scale with Trust.</div>
+          <div style="font-size:10.5px; color:#B8C4D4; margin-top:1mm;">Istanbul, Türkiye · info@bosphoruscollective.com · www.bosphoruscollective.com</div>
+        </div>
+        <img src="../assets/bosphorus-logo-horizontal-white.png" alt="Bosphorus Collective" style="height:40px; width:auto; display:block;">
+      </div>
+    </div>
+    <div class="p-foot">
+      <span>© 2026 Bosphorus Collective · Brand &amp; Design Foundation Kit v1.0</span>
+      <span class="p-num">10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>

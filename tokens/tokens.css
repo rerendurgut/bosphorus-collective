@@ -1,0 +1,199 @@
+/* ==========================================================================
+   BOSPHORUS COLLECTIVE — DESIGN TOKENS (v1.0)
+   Direction: Institutional Editorial ("Modern Diplomatic Authority")
+   Typography: Source Serif 4 (display) + Inter (body/UI/metrics)
+   Bilingual: Full Turkish & English support (latin-ext: ğ, ş, ı, İ, ö, ü, ç)
+   Contrast: WCAG AA/AAA verified. Zero pure #000000. Zero violet/lavender.
+   ========================================================================== */
+
+:root {
+  /* ---- Grounds & Surfaces (90–95% of any screen) ---- */
+  --bg-canvas: #F8F7F4;          /* Warm Alabaster — main page canvas */
+  --bg-surface: #FFFFFF;         /* Pure White — elevated cards & panels */
+  --bg-subtle: #EFECE6;          /* Soft Stone — alternating editorial bands */
+  --bg-dark: #0F1D2E;            /* Deep Bosphorus Navy — dark band, cover, footer */
+  --bg-dark-elevated: #172A42;   /* Elevated Navy — cards on dark bands */
+
+  /* ---- Text Ink ---- */
+  --ink-primary: #0F1D2E;        /* 15.4:1 AAA on Alabaster */
+  --ink-secondary: #475467;      /* 7.1:1 AAA on Alabaster */
+  --ink-muted: #5F6B7A;          /* 5.05:1 AA on Alabaster */
+  --ink-on-dark: #F8F7F4;        /* 15.4:1 AAA on Navy */
+  --ink-on-dark-muted: #B8C4D4;  /* 9.4:1 AAA on Navy */
+
+  /* ---- Interactive Brand Action ---- */
+  --brand-primary: #0F2A44;       /* Bosphorus Navy CTA — white text 14.3:1 AAA */
+  --brand-primary-hover: #183C5E; /* Hover state — white text 11.1:1 AAA */
+
+  /* ---- Prestige Accent (strictly <3% of any screen) ---- */
+  --accent-brass: #8A6526;         /* Light ground usage — 5.05:1 AA on Alabaster */
+  --accent-brass-on-dark: #C9A45C; /* Dark ground usage — 7.04:1 AAA on Navy */
+
+  /* ---- Hairlines & Borders ---- */
+  --border-subtle: rgba(15, 29, 46, 0.12);
+  --border-strong: rgba(15, 29, 46, 0.22);
+  --border-on-dark: rgba(248, 247, 244, 0.16);
+
+  /* ---- Semantic Status ---- */
+  --status-success: #166534;
+  --status-success-bg: #ECFDF3;
+  --status-warning: #9A5B13;
+  --status-warning-bg: #FEF9EC;
+  --status-error: #B42318;
+  --status-error-bg: #FEF3F2;
+
+  /* ---- Typography Families ---- */
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- Type Scale ---- */
+  --text-h1: 56px;
+  --text-h1-mobile: 36px;
+  --text-h2: 36px;
+  --text-h2-mobile: 28px;
+  --text-h3: 22px;
+  --text-lead: 20px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-label: 13px;
+
+  /* ---- Tracking & Leading ---- */
+  --leading-tight: 1.12;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.015em;
+  --tracking-label: 0.04em;
+  --measure-max: 62ch;
+
+  /* ---- Spacing Scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ---- Border Radii ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ---- Layout Grid ---- */
+  --container-max: 1280px;
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-gap-mobile: 12px;
+  --gutter-desktop: 80px;
+  --gutter-mobile: 24px;
+
+  /* ---- Elevation (subtle hairlines first, whisper shadow only on hover) ---- */
+  --shadow-hover: 0 8px 24px rgba(15, 29, 46, 0.06);
+  --transition-fast: 160ms ease;
+}
+
+/* ==========================================================================
+   BASE UTILITY CLASSES (Optional drop-in starters)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.bc-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-desktop);
+}
+
+@media (max-width: 1024px) {
+  .bc-container {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (max-width: 640px) {
+  .bc-container {
+    padding-inline: var(--gutter-mobile);
+  }
+}
+
+.bc-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  display: inline-block;
+}
+
+.bc-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.bc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.bc-btn-primary,
+.bc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 46px;
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.bc-btn-primary {
+  background: var(--brand-primary);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--brand-primary);
+}
+
+.bc-btn-primary:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.bc-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.bc-btn-secondary {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.bc-btn-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--ink-primary);
+}
+
+.bc-tabular {
+  font-variant-numeric: tabular-nums;
+}

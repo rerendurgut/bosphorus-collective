@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+cms/node_modules/
+
+# Sanity build & local cache
+cms/dist/
+cms/.sanity/
+
+# OS & editor files
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+*.log
